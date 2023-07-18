@@ -8,6 +8,7 @@ To create a custom screenshot, you'll usually want to:
 Just create a file for your screenshot called `FirstScreenshotView.swift` and put this in it:
 
 ```swift
+#if DEBUG
 extension Screenshot {
     static let first = Screenshot("First Screenshot")
 }
@@ -37,6 +38,7 @@ struct FirstScreenshotView_Previews: PreviewProvider {
         }
     }
 }
+#endif
 ```
 
 ## Key Objects
