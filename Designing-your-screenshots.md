@@ -41,6 +41,8 @@ struct FirstScreenshotView_Previews: PreviewProvider {
 #endif
 ```
 
+> 💡 Wrap all content of your screenshot-related files in `#if DEBUG … #endif` statements so that it doesn't end up in production.
+
 ## Key Objects
 
 There's a couple of objets you need or can use to make your life easier.
