@@ -100,6 +100,8 @@ When it comes to your marketing strings (titles, etc.), you have 2 options:
 
 Because of the way `AttributedString` and `NSLocalizedString` behaves, you'll need to swap their init for `AttributedString(envLocalized)` and `NSLocalizedString(envLocalized)` respectively when the environment variable `isAspirinShot` is `true`. Otherwise the screenshots won't be localized.
 
+To localize your `.strings` file automatically, check out https://github.com/GWesley/auto_localize.
+
 ## 🏞️ Images and other Assets
 
 If you want to add images in your screenshots, place them in an assets catalog and add it to your Target's Development Assets.
