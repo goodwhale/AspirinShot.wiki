@@ -9,6 +9,9 @@ Just create a file for your screenshot called `FirstScreenshotView.swift` and pu
 
 ```swift
 #if DEBUG
+import SwiftUI
+import AspirinShot
+
 extension Screenshot {
     static let first = Screenshot("First Screenshot")
 }
