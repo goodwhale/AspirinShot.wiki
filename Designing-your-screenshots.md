@@ -123,6 +123,12 @@ You can start from scratch, but using these views will do 3 things for you:
 * `StatusBarView` and `StatusBarConfiguration`
 * `BottomBarView` and `BottomBarConfiguration`
 
+You can give the status bar any color you want when using a frame. For instance, this is a way to get the default color for a visible toolbar in an Navigation view:
+```swift
+.productBezel(statusBar: .black(on: Color(red: 0.973, green: 0.973, blue: 0.973, opacity: 1.0)))
+```
+You can look at the doc of `StatusBarView` and `StatusBarConfiguration` for more presets and infos.
+
 ## Text Helpers
 
 (🚧 WIP - use the starter kit folder)
