@@ -40,6 +40,18 @@ struct HeroScreenshot_Previews: PreviewProvider {
 }
 ```
 
+or, if you want to see all sizes at once, just replace `ScreenshotPreviews` with `ScreenshotPreviewsBoard`
+
+```swift
+struct HeroScreenshot_Previews: PreviewProvider {
+    static var previews: some View {
+        ScreenshotPreviewsBoard(.hero, in: "fr") {
+            HeroScreenshotView()
+        }
+    }
+}
+```
+
 but the `ScreenshotPreviews` takes all kinds of formats, so if you want to test your design beyond the scope of your screenshot, you can try more inits, such as:
 
 ```swift
