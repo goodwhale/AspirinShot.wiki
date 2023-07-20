@@ -21,6 +21,10 @@ I will try to find better ways to address them: do reach out to talk about it.
     * Use the `.screenshotAsSheet()` modifier and call `.productBezel(statusBar: .white)` or `.screenshotStatusBar(.white)` to have a status bar
     * *Fullscreen:* Present the view directly (as if it were a full screen overlay)
     * *ZStack:* Create a ZStack manually with the calling view in the background
+* **NavigationSplitView** on macOS: you can't just drop that as the root of your screenshot, it won't be rendered.
+  * **Workaround**: You'll need to use an HStack with your views. See the Starter Kit for an example.
+* **Controls & Title** on macOS: they won't appear in the screenshot, just like they don't appear in previews
+  * **Workaround**: Recreate it. See the Starter Kit for an example.
 
 ## Reminder
 
