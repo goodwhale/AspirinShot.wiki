@@ -153,3 +153,23 @@ Aside from plain colors and gradients, have fun with:
 * `HomeScreenView`
 
 At the moment, you'll need to add your widget views to your app's target, or to a dedicated target that doesn't require a `WidgetPreviewContext`. I am investigating other solutions.
+
+# Adjusting layouts for each display size
+
+If you want to tweak your design more precisely, these modifiers that take a dictionary of screenshot formats and values will help:
+
+* `.fontShot()`
+* `.paddingShot()`
+* `.scaleEffectShot()`
+* `.offsetShot()`
+
+Here's how you'd use `.scaleEffectShot` instead of `.scaleEffect` to have a different scale ratio based on the display size.
+```swift
+.scaleEffectShot([
+    .iPhone_5_5: 1, // Could be omitted, 1 is the default
+    .iPhone_6_5: 1.5,
+    .iPad_12_9: 2
+])
+```
+
+You could do without that and use `@Environment(\.screenshotFormat)` and computed attributes in your designs, but I find it easier to design the screenshots that way. Make sure you use `ScreenshotPreviewsBoard` in your `PreviewProvider` to compare each designs next to each other.
