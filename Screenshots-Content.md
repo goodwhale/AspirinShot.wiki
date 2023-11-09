@@ -68,7 +68,7 @@ The solution is simple though: just add `.environment` and `.environmentObject` 
 
 If you have many environment objects, you may want to group them into a `ViewModifier` or to use a wrapper, for instance:
 
-```swit
+```swift
 struct ScreenshotEnvironment: ViewModifier {
     func body(content: Content) -> some View {
         content
@@ -101,6 +101,35 @@ When it comes to your marketing strings (titles, etc.), you have 2 options:
 Because of the way `AttributedString` and `NSLocalizedString` behaves, you'll need to swap their init for `AttributedString(envLocalized)` and `NSLocalizedString(envLocalized)` respectively when the environment variable `isAspirinShot` is `true`. Otherwise the screenshots won't be localized.
 
 To localize your `.strings` file automatically, check out https://github.com/GWesley/auto_localize.
+
+When localizing a UIKit view, the UIViewController will know nothing about the SwiftUI's environment as you know, so you'll have to forward the locale. It's 3 steps process:
+
+```swift
+struct HelloWorldView: UIViewControllerRepresentable {
+    @Environment(\.locale) private var locale // 1. Grab the locale from the SwiftUI's environment
+    func makeUIViewController(context: Context) -> ViewController {
+        let controller = ViewController()
+        controller.locale = locale // 2. Pass it down to the controller (or localize your texts here)
+        return controller
+    }
+    
+    func updateUIViewController(_ uiViewController: ViewController, context: Context) {
+    }
+    
+    typealias UIViewControllerType = ViewController
+}
+
+class ViewController: UIViewController {
+    
+    @IBOutlet private var label: UILabel!
+    var locale: Locale = .current
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        label.text = NSLocalizedString(envLocalized: "Hello, world!", tableName: nil, locale: locale, comment: "") // 3. Use the locale
+    }
+}
+```
 
 ## 🏞️ Images and other Assets
 
