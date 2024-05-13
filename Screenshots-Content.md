@@ -91,6 +91,41 @@ struct HeroScreenshotView: View {
 }
 ```
 
+### Swift Data
+
+Create a dedicated container for your screenshot
+
+```swift
+@MainActor
+let firstScreenshotContainer: ModelContainer = {
+    do {
+        let container = try ModelContainer(for: Item.self,
+                                           configurations: .init(isStoredInMemoryOnly: true))
+        
+        let modelContext = container.mainContext
+
+        let item = Item(name: "One")
+        modelContext.insert(item)
+        
+        return container
+    } catch {
+        fatalError("Failed to create container")
+    }
+}()
+```
+
+And use it in your view:
+
+```swift
+struct FirstScreenshotView: View {
+    var body: some View {
+        ScreenshotView {
+            …
+        }
+        .modelContainer(firstScreenshotContainer)
+    }
+}
+```
 
 ## 🌐 Localization
 
